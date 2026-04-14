@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>La Villa des Chênes — Réservations</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--orange:#E9551D;--sky:#81C7EC;--yellow:#F8E09F;--navy:#2F587F;--peach:#F4D7C5;--bg:#FDF9F6;--white:#FFF;--text:#1a1a1a;--muted:#7a7a7a;--r:16px;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+header{background:var(--white);border-bottom:2px solid var(--peach);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;box-shadow:0 2px 12px rgba(233,85,29,0.07);}
+.logo-wrap{height:48px;display:flex;align-items:center;}
+.logo-wrap svg{height:48px;width:auto;}
+.hright{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.badge{background:var(--peach);color:var(--navy);font-size:12px;font-weight:700;padding:7px 16px;border-radius:20px;}
+.live{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600;}
+.live::before{content:'';width:8px;height:8px;border-radius:50%;background:#3BAA6E;animation:p 2s infinite;}
+@keyframes p{0%,100%{opacity:1;}50%{opacity:0.4;}}
+main{max-width:1020px;margin:0 auto;padding:1.5rem 1.25rem 4rem;}
+.hint{background:var(--yellow);color:var(--navy);border-radius:12px;padding:10px 18px;font-size:13px;font-weight:700;text-align:center;margin-bottom:1.25rem;border:1.5px solid rgba(233,85,29,0.2);}
+.cnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:1rem;}
+.cmon{font-family:'Playfair Display',serif;font-size:clamp(20px,4vw,27px);color:var(--navy);font-weight:600;}
+.nb{width:40px;height:40px;border:2px solid var(--sky);background:var(--white);border-radius:10px;cursor:pointer;font-size:18px;color:var(--navy);display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.nb:hover{background:var(--navy);color:var(--white);border-color:var(--navy);}
+.leg{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;}
+.li{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600;}
+.ld{width:14px;height:14px;border-radius:4px;}
+.cal{background:var(--white);border-radius:var(--r);box-shadow:0 4px 24px rgba(47,88,127,.1);border:1.5px solid var(--peach);overflow:hidden;}
+.chr{display:grid;grid-template-columns:repeat(7,1fr);background:var(--navy);}
+.cdn{text-align:center;padding:12px 4px;font-size:11px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:1.5px;text-transform:uppercase;}
+.cb{display:grid;grid-template-columns:repeat(7,1fr);}
+.cc{min-height:84px;border-right:1px solid #f0ece8;border-bottom:1px solid #f0ece8;padding:5px 4px;cursor:pointer;transition:background .12s;overflow:hidden;}
+.cc:nth-child(7n){border-right:none;}
+.cc:hover:not(.past):not(.em){background:#FEF6F2;}
+.cc.past{background:#f8f6f4;cursor:not-allowed;opacity:.55;}
+.cc.em{background:#fafaf9;cursor:default;}
+.dn{font-size:12px;font-weight:700;color:var(--navy);width:24px;height:24px;display:flex;align-items:center;justify-content:center;margin-bottom:3px;border-radius:50%;}
+.cc.today .dn{background:var(--orange);color:#fff;}
+.cc.past .dn{color:#bbb;}
+.cc.ss .dn,.cc.se .dn{background:var(--orange);color:#fff;}
+.cc.ir{background:rgba(233,85,29,.07);}
+.cc.ss{background:rgba(233,85,29,.13);}
+.rb{border-radius:5px;padding:2px 5px;font-size:10px;font-weight:700;color:#fff;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:opacity .12s;line-height:1.4;}
+.rb:hover{opacity:.82;}
+.c0{background:#E9551D;}.c1{background:#2F587F;}.c2{background:#5BAD6F;}.c3{background:#9B59B6;}.c4{background:#D4AC0D;}.c5{background:#E05C8A;}.c6{background:#16A085;}.c7{background:#884EA0;}
+.ov{display:none;position:fixed;inset:0;background:rgba(47,88,127,.38);z-index:100;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px);}
+.ov.open{display:flex;}
+.mo{background:var(--white);border-radius:var(--r);padding:2rem;max-width:480px;width:100%;box-shadow:0 24px 64px rgba(47,88,127,.22);animation:su .2s ease;position:relative;max-height:90vh;overflow-y:auto;}
+@keyframes su{from{transform:translateY(18px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.mc{position:absolute;top:1rem;right:1rem;background:var(--peach);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--navy);display:flex;align-items:center;justify-content:center;}
+.mc:hover{background:var(--sky);color:#fff;}
+.mo h2{font-family:'Playfair Display',serif;font-size:21px;color:var(--navy);margin-bottom:4px;}
+.msub{font-size:13px;color:var(--muted);margin-bottom:1.5rem;}
+.fi{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem;}
+.fi label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;}
+.fi input{border:1.5px solid #e5ddd5;border-radius:10px;padding:11px 14px;font-size:14px;font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);outline:none;width:100%;}
+.fi input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(233,85,29,.1);}
+.dt{width:100%;border-collapse:separate;border-spacing:0;margin-bottom:1rem;}
+.dt th{background:var(--navy);color:#fff;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:9px 10px;text-align:left;}
+.dt th:first-child{border-radius:10px 0 0 0;}.dt th:last-child{border-radius:0 10px 0 0;}
+.dt td{padding:7px 10px;font-size:13px;border-bottom:1px solid #f0ece8;vertical-align:middle;}
+.dt tr:last-child td{border-bottom:none;}
+.dt tr:nth-child(even) td{background:#fdf9f6;}
+.qr{display:flex;align-items:center;}
+.qb{width:28px;height:28px;border:1.5px solid #ddd;background:var(--white);cursor:pointer;font-size:15px;color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Nunito',sans-serif;flex-shrink:0;}
+.qb:first-child{border-radius:7px 0 0 7px;}.qb:last-child{border-radius:0 7px 7px 0;}
+.qb:hover{background:var(--sky);border-color:var(--sky);color:#fff;}
+.qv{width:36px;height:28px;border:1.5px solid #ddd;border-left:none;border-right:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--navy);background:var(--bg);}
+.pb{background:var(--navy);border-radius:12px;padding:1.25rem 1.5rem;margin:1rem 0;}
+.pb .prs{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;}
+.pb .pr{display:flex;justify-content:space-between;font-size:12px;}
+.pb .pr .pk{color:rgba(255,255,255,.6);}.pb .pr .pv{color:#fff;font-weight:600;}
+.ptr{border-top:1px solid rgba(255,255,255,.2);padding-top:10px;display:flex;justify-content:space-between;align-items:baseline;}
+.ptr .tl{font-size:13px;color:rgba(255,255,255,.6);}
+.ptr .ta{font-family:'Playfair Display',serif;font-size:28px;color:var(--yellow);font-weight:600;}
+.enote{background:#EAF3DE;border-radius:10px;padding:10px 14px;font-size:12px;color:#27500A;font-weight:600;margin-bottom:1rem;display:flex;gap:8px;align-items:flex-start;}
+.bs{width:100%;padding:14px;background:var(--orange);color:#fff;border:none;border-radius:12px;font-size:15px;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;transition:opacity .15s,transform .12s;}
+.bs:hover{opacity:.9;}.bs:active{transform:scale(.99);}
+.sa{display:none;text-align:center;padding:1.5rem 1rem;}
+.sa.show{display:block;}
+.sc{width:64px;height:64px;background:#EAF3DE;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:28px;}
+.sa h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);margin-bottom:8px;}
+.sa p{font-size:13px;color:var(--muted);line-height:1.6;}
+.rd{display:flex;flex-direction:column;}
+.rdr{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px;}
+.rdr:last-child{border-bottom:none;}
+.dk{color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.dv{font-weight:700;color:var(--navy);}
+.bd{width:100%;padding:12px;background:transparent;color:#c0392b;border:1.5px solid #e8d0ce;border-radius:12px;font-size:14px;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;margin-top:1rem;transition:all .15s;}
+.bd:hover{background:#fdf0ef;border-color:#c0392b;}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s;z-index:200;max-width:90vw;text-align:center;}
+.toast.show{opacity:1;}
+.lo{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:300;transition:opacity .4s;}
+.lo.hidden{opacity:0;pointer-events:none;}
+.sp{width:44px;height:44px;border:3px solid var(--peach);border-top-color:var(--orange);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:1rem;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.lo p{color:var(--navy);font-size:14px;font-weight:600;}
+@media(max-width:580px){.cc{min-height:56px;padding:3px 2px;}.dn{font-size:10px;width:20px;height:20px;}.rb{font-size:9px;padding:1px 3px;}header{padding:.85rem 1rem;}.logo-wrap svg{height:38px;}main{padding:1rem .75rem 3rem;}.dt td,.dt th{padding:6px 7px;font-size:12px;}}
+</style>
+</head>
+<body>
+<div class="lo" id="lo"><div class="sp"></div><p>Chargement des réservations…</p></div>
+<header>
+  <div class="logo-wrap">
+    <svg viewBox="0 0 139 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M35.836 15V2.4H37.42V13.488H43.54V15H35.836ZM48.4899 15.144C46.2399 15.144 44.8899 14.064 44.8899 12.3C44.8899 10.608 46.1679 9.51 48.1119 9.51H51.9279V9.168C51.9279 7.71 50.9559 6.828 49.3719 6.828C48.1659 6.828 47.2119 7.404 46.9059 8.322H45.3759C45.7899 6.522 47.3199 5.424 49.3539 5.424C51.8019 5.424 53.4399 6.9 53.4399 9.06V15H52.1979L52.0359 13.704C51.1899 14.658 50.0019 15.144 48.4899 15.144ZM46.4019 12.282C46.4019 13.2 47.2299 13.794 48.5439 13.794C50.4879 13.794 51.8919 12.57 51.9459 10.842H48.1659C47.1219 10.842 46.4019 11.4 46.4019 12.282ZM63.3525 15L59.2665 5.658H60.9045L62.1825 8.61L64.0905 12.984L65.9805 8.61L67.2765 5.658H68.9145L64.8105 15H63.3525ZM70.883 15V5.658H72.395V15H70.883ZM70.415 2.94C70.415 2.256 70.901 1.752 71.639 1.752C72.377 1.752 72.845 2.256 72.845 2.94C72.845 3.606 72.377 4.11 71.639 4.11C70.901 4.11 70.415 3.606 70.415 2.94ZM75.7345 15V1.68H77.2465V15H75.7345ZM80.5861 15V1.68H82.0981V15H80.5861ZM88.4977 15.144C86.2477 15.144 84.8977 14.064 84.8977 12.3C84.8977 10.608 86.1757 9.51 88.1197 9.51H91.9357V9.168C91.9357 7.71 90.9637 6.828 89.3797 6.828C88.1737 6.828 87.2197 7.404 86.9137 8.322H85.3837C85.7977 6.522 87.3277 5.424 89.3617 5.424C91.8097 5.424 93.4477 6.9 93.4477 9.06V15H92.2057L92.0437 13.704C91.1977 14.658 90.0097 15.144 88.4977 15.144ZM86.4097 12.282C86.4097 13.2 87.2377 13.794 88.5517 13.794C90.4957 13.794 91.8997 12.57 91.9537 10.842H88.1737C87.1297 10.842 86.4097 11.4 86.4097 12.282ZM39.706 32.234C36.934 32.234 34.936 30.164 34.936 27.32C34.936 24.494 36.934 22.424 39.706 22.424C41.164 22.424 42.424 23 43.27 23.972V18.68H44.782V32H43.54L43.36 30.56C42.514 31.604 41.218 32.234 39.706 32.234ZM36.448 27.32C36.448 29.354 37.87 30.776 39.886 30.776C41.92 30.776 43.324 29.354 43.324 27.32C43.324 25.304 41.92 23.864 39.886 23.864C37.87 23.864 36.448 25.304 36.448 27.32ZM52.1869 32.234C49.3609 32.234 47.3989 30.218 47.3989 27.32C47.3989 24.44 49.3789 22.424 52.2049 22.424C55.1929 22.424 57.1189 24.674 57.0109 27.932H48.9289C49.1629 29.696 50.4229 30.812 52.2049 30.812C53.4289 30.812 54.4909 30.272 55.0669 29.282H56.7769C56.0209 31.1 54.2929 32.234 52.1869 32.234ZM48.9469 26.6H55.4989C55.1749 24.89 53.9149 23.846 52.2049 23.846C50.4769 23.846 49.2169 24.944 48.9469 26.6ZM62.9643 32.234C60.5163 32.234 58.9143 30.974 58.8783 29.066H60.3723C60.4263 30.2 61.3803 30.884 62.9823 30.884C64.4043 30.884 65.2683 30.362 65.2683 29.516C65.2683 28.67 64.4403 28.166 62.6223 27.86C60.2103 27.464 59.0763 26.564 59.0763 25.088C59.0763 23.414 60.4443 22.424 62.6943 22.424C64.9983 22.424 66.4563 23.504 66.5823 25.34H65.0883C64.9803 24.314 64.1343 23.756 62.7123 23.756C61.3623 23.756 60.5703 24.26 60.5703 25.088C60.5703 25.88 61.2363 26.258 63.1803 26.636C65.5383 27.104 66.7623 28.094 66.7623 29.552C66.7623 31.172 65.2683 32.234 62.9643 32.234ZM77.1307 32.234C74.3227 32.234 72.3247 30.182 72.3247 27.32C72.3247 24.476 74.3227 22.424 77.1307 22.424C79.4527 22.424 81.3427 23.828 81.8107 25.934H80.2807C79.7227 24.638 78.5527 23.864 77.1307 23.864C75.2047 23.864 73.8367 25.304 73.8367 27.32C73.8367 29.354 75.2047 30.776 77.1307 30.776C78.6427 30.776 79.8487 29.912 80.3167 28.562H81.9187C81.2887 30.83 79.4707 32.234 77.1307 32.234ZM84.4709 32V18.68H85.9829V23.882C86.7929 22.874 87.9809 22.424 89.1869 22.424C91.6529 22.424 93.1289 24.08 93.1289 26.744V32H91.6169V26.888C91.6169 25.016 90.6089 23.864 88.9889 23.864C87.2249 23.864 85.9829 25.178 85.9829 27.23V32H84.4709ZM100.351 32.234C97.525 32.234 95.563 30.218 95.563 27.32C95.563 24.44 97.543 22.424 100.369 22.424C103.357 22.424 105.283 24.674 105.175 27.932H97.093C97.327 29.696 98.587 30.812 100.369 30.812C101.593 30.812 102.655 30.272 103.231 29.282H104.941C104.185 31.1 102.457 32.234 100.351 32.234ZM97.111 26.6H103.663C103.339 24.89 102.079 23.846 100.369 23.846C98.641 23.846 97.381 24.944 97.111 26.6ZM97.525 21.182L99.775 18.41H100.981L103.231 21.182H101.611L100.387 19.562L99.145 21.182H97.525ZM107.744 32V22.658H108.986L109.148 24.026C109.958 22.91 111.182 22.424 112.442 22.424C114.926 22.424 116.402 24.134 116.402 26.798V32H114.89V26.942C114.89 25.052 113.882 23.864 112.244 23.864C110.498 23.864 109.256 25.232 109.256 27.284V32H107.744ZM123.624 32.234C120.798 32.234 118.836 30.218 118.836 27.32C118.836 24.44 120.816 22.424 123.642 22.424C126.63 22.424 128.556 24.674 128.448 27.932H120.366C120.6 29.696 121.86 30.812 123.642 30.812C124.866 30.812 125.928 30.272 126.504 29.282H128.214C127.458 31.1 125.73 32.234 123.624 32.234ZM120.384 26.6H126.936C126.612 24.89 125.352 23.846 123.642 23.846C121.914 23.846 120.654 24.944 120.384 26.6ZM134.402 32.234C131.954 32.234 130.352 30.974 130.316 29.066H131.81C131.864 30.2 132.818 30.884 134.42 30.884C135.842 30.884 136.706 30.362 136.706 29.516C136.706 28.67 135.878 28.166 134.06 27.86C131.648 27.464 130.514 26.564 130.514 25.088C130.514 23.414 131.882 22.424 134.132 22.424C136.436 22.424 137.894 23.504 138.02 25.34H136.526C136.418 24.314 135.572 23.756 134.15 23.756C132.8 23.756 132.008 24.26 132.008 25.088C132.008 25.88 132.674 26.258 134.618 26.636C136.976 27.104 138.2 28.094 138.2 29.552C138.2 31.172 136.706 32.234 134.402 32.234Z" fill="#E9551D"/>
+      <path d="M31.0433 1.53563C30.8011 1.62476 30.6303 1.90764 30.671 2.16764C30.7066 2.26451 32.6949 10.0572 26.7112 14.5694C22.3284 10.1329 16.604 8.7751 10.8887 10.8787C10.3559 11.0748 9.84095 11.3193 9.27756 11.5817C5.62442 13.3113 0.955472 11.235 0.937644 11.1865C0.756685 11.1432 0.545119 11.166 0.369206 11.2858C0.241729 11.3877 0.149905 11.5865 0.221214 11.7802C0.809183 14.4236 2.71499 16.912 5.45461 18.3784C8.69371 20.156 12.4864 20.3 15.6552 18.7487C16.8611 18.1399 18.1025 17.6279 19.265 17.2001C23.1882 15.7561 25.7014 15.711 26.4687 15.7036C27.5871 17.5468 26.725 19.239 26.3348 19.8226C26.1054 19.797 25.8454 19.8377 25.6033 19.9269C25.2642 20.0516 24.9608 20.2733 24.8078 20.6046L24.7594 20.6224C23.7271 20.5074 22.7177 20.604 21.6521 20.9962C19.3757 21.834 17.6546 23.7324 17.0579 24.502C16.8692 24.7365 16.813 25.0321 16.8715 25.3406C16.9785 25.6312 17.1645 25.8377 17.4296 25.9601C17.1184 26.4596 16.8073 26.9591 16.5318 27.5555C13.3486 34.4467 17.8588 38.7813 17.9251 38.8119C18.0092 38.8909 18.0755 38.9215 18.1902 38.9343C18.2564 38.9649 19.8978 39.2407 21.9321 38.492C23.6273 37.868 25.9804 36.342 27.6639 32.6975C27.9393 32.1012 28.1485 31.4742 28.3093 30.8651C28.5744 30.9875 28.8038 31.0131 29.0944 30.9061C29.4334 30.7813 29.6705 30.5291 29.7573 30.1671C30.0916 28.8342 30.9036 24.4656 27.6749 21.9692C27.8357 21.36 27.7186 20.7432 27.2803 20.2995L27.2625 20.2511C27.9154 19.1859 28.4767 17.2743 27.4374 15.347C33.8825 10.445 31.6931 1.9564 31.6753 1.90797C31.5684 1.61736 31.2855 1.44649 31.0433 1.53563Z" fill="#E9551D"/>
+    </svg>
+  </div>
+  <div class="hright">
+    <div class="live">Calendrier partagé en direct</div>
+    <div class="badge">📍 Saint-Palais-sur-Mer</div>
+  </div>
+</header>
+<main>
+  <div class="hint" id="hint">👆 Cliquez sur un jour d'arrivée pour commencer une réservation</div>
+  <div class="cnav">
+    <button class="nb" onclick="cm(-1)">‹</button>
+    <span class="cmon" id="cmon"></span>
+    <button class="nb" onclick="cm(1)">›</button>
+  </div>
+  <div class="leg">
+    <div class="li"><div class="ld" style="background:rgba(233,85,29,.2);border:1.5px solid #E9551D"></div>Sélection</div>
+    <div class="li"><div class="ld" style="background:#2F587F"></div>Réservé</div>
+    <div class="li"><div class="ld" style="background:#eee;border:1px solid #ddd"></div>Passé</div>
+  </div>
+  <div class="cal">
+    <div class="chr">
+      <div class="cdn">Lun</div><div class="cdn">Mar</div><div class="cdn">Mer</div>
+      <div class="cdn">Jeu</div><div class="cdn">Ven</div><div class="cdn">Sam</div><div class="cdn">Dim</div>
+    </div>
+    <div class="cb" id="cb"></div>
+  </div>
+</main>
+
+<div class="ov" id="ovN" onclick="bgN(event)">
+  <div class="mo">
+    <button class="mc" onclick="closeN()">✕</button>
+    <div id="fc">
+      <h2>Nouvelle réservation</h2>
+      <p class="msub" id="msub"></p>
+      <div class="fi"><label>Nom du réservant</label><input type="text" id="fN" placeholder="Ex : Famille Martin"/></div>
+      <div class="fi"><label>Email client (optionnel)</label><input type="email" id="fE" placeholder="client@email.com"/></div>
+      <p style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px;">Personnes par nuit</p>
+      <table class="dt"><thead><tr><th>Date</th><th>Personnes</th><th>Prix nuit</th></tr></thead><tbody id="dtb"></tbody></table>
+      <div class="pb"><div class="prs" id="prs"></div><div class="ptr"><span class="tl">Total séjour</span><span class="ta" id="ta">0 €</span></div></div>
+      <div class="enote"><span>📧</span><span>Confirmation envoyée à <strong>yumieneaud@gmail.com</strong> (+ client si email renseigné)</span></div>
+      <button class="bs" onclick="valider()">✅ Enregistrer la réservation</button>
+    </div>
+    <div class="sa" id="sanim">
+      <div class="sc">🎉</div>
+      <h3>Réservation confirmée !</h3>
+      <p id="stxt"></p>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ovD" onclick="bgD(event)">
+  <div class="mo">
+    <button class="mc" onclick="closeD()">✕</button>
+    <h2 id="dN"></h2><p class="msub" id="dS"></p>
+    <div class="rd" id="dB"></div>
+    <button class="bd" onclick="delResa()">🗑️ Supprimer cette réservation</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+const SK='vdc_v4',HE='yumieneaud@gmail.com',PPP=10;
+const MN=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const CL=['c0','c1','c2','c3','c4','c5','c6','c7'];
+let R=[],vy=new Date().getFullYear(),vm=new Date().getMonth(),ss=null,se=null,stp=0,dp={},cid=null;
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function fi(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
+function frs(s){return fi(s).toLocaleDateString('fr-FR',{weekday:'short',day:'2-digit',month:'short'});}
+function frsl(s){return fi(s).toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'});}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function daysArr(a,b){const r=[];let c=fi(a);const e=fi(b);while(c<e){r.push(iso(c));c=new Date(c.getTime()+86400000);}return r;}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+async function load(){
+  try{const r=await window.storage.get(SK,true);R=r?JSON.parse(r.value):[];}catch(e){R=[];}
+  document.getElementById('lo').classList.add('hidden');render();
+  setInterval(async()=>{try{const r=await window.storage.get(SK,true);const f=r?JSON.parse(r.value):[];if(JSON.stringify(f)!==JSON.stringify(R)){R=f;render();}}catch(e){}},8000);
+}
+async function save(){try{await window.storage.set(SK,JSON.stringify(R),true);}catch(e){toast('Erreur sauvegarde');}}
+function cm(d){vm+=d;if(vm>11){vm=0;vy++;}if(vm<0){vm=11;vy--;}rst();render();}
+function rst(){ss=null;se=null;stp=0;dp={};document.getElementById('hint').textContent='👆 Cliquez sur un jour d\'arrivée pour commencer une réservation';}
+function render(){
+  document.getElementById('cmon').textContent=MN[vm]+' '+vy;
+  const body=document.getElementById('cb');body.innerHTML='';
+  const today=iso(new Date());
+  let dow=new Date(vy,vm,1).getDay();dow=dow===0?6:dow-1;
+  const dim=new Date(vy,vm+1,0).getDate();
+  for(let i=0;i<dow;i++){const e=document.createElement('div');e.className='cc em';body.appendChild(e);}
+  for(let d=1;d<=dim;d++){
+    const dt=vy+'-'+String(vm+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    const cell=document.createElement('div');cell.className='cc';
+    const past=dt<today;
+    if(past)cell.classList.add('past');
+    if(dt===today)cell.classList.add('today');
+    if(ss&&se){const lo=ss<se?ss:se,hi=ss<se?se:ss;if(dt===lo)cell.classList.add('ss');else if(dt===hi)cell.classList.add('se');else if(dt>lo&&dt<hi)cell.classList.add('ir');}
+    else if(ss&&dt===ss)cell.classList.add('ss');
+    const num=document.createElement('div');num.className='dn';num.textContent=d;cell.appendChild(num);
+    R.filter(r=>dt>=r.s&&dt<r.e).forEach(r=>{
+      const ci=R.indexOf(r)%CL.length;
+      const bar=document.createElement('div');bar.className='rb '+CL[ci];
+      const p=r.dp&&r.dp[dt]?r.dp[dt]:'-';
+      bar.textContent=(dt===r.s?'🏠 ':'')+r.nom+' · '+p+'p';
+      bar.onclick=(ev)=>{ev.stopPropagation();openD(r.id);};cell.appendChild(bar);
+    });
+    if(!past)cell.onclick=()=>clk(dt);
+    body.appendChild(cell);
+  }
+}
+function clk(dt){
+  if(R.some(r=>dt>=r.s&&dt<r.e)){toast('Ce jour est déjà réservé !');return;}
+  if(stp===0){ss=dt;se=null;stp=1;dp={};document.getElementById('hint').textContent='✅ Arrivée : '+frsl(dt)+' — Cliquez sur le jour de départ';render();}
+  else{if(dt<=ss){ss=dt;se=null;dp={};document.getElementById('hint').textContent='✅ Arrivée : '+frsl(dt)+' — Cliquez sur le jour de départ';render();return;}
+    se=dt;stp=0;render();buildT();openN();}
+}
+function buildT(){
+  const ds=daysArr(ss,se);ds.forEach(d=>{if(!dp[d])dp[d]=2;});renderT(ds);calcT(ds);
+}
+function renderT(ds){
+  const tb=document.getElementById('dtb');tb.innerHTML='';
+  ds.forEach(d=>{
+    const p=dp[d]||2,px=p*PPP;
+    const tr=document.createElement('tr');
+    const k=d.replace(/-/g,'_');
+    tr.innerHTML=`<td style="font-weight:600;color:var(--navy)">${frs(d)}</td><td><div class="qr"><button class="qb" onclick="chg('${d}',-1)">−</button><div class="qv" id="qv_${k}">${p}</div><button class="qb" onclick="chg('${d}',1)">+</button></div></td><td style="font-weight:700;color:var(--orange)" id="pv_${k}">${px} €</td>`;
+    tb.appendChild(tr);
+  });
+}
+function chg(d,dir){
+  dp[d]=Math.max(1,Math.min(30,(dp[d]||2)+dir));
+  const k=d.replace(/-/g,'_');
+  const qv=document.getElementById('qv_'+k);if(qv)qv.textContent=dp[d];
+  const pv=document.getElementById('pv_'+k);if(pv)pv.textContent=(dp[d]*PPP)+' €';
+  calcT(daysArr(ss,se));
+}
+function calcT(ds){
+  let tot=0;const rows=[];
+  ds.forEach(d=>{const p=dp[d]||2,px=p*PPP;tot+=px;rows.push(`<div class="pr"><span class="pk">${frs(d)} · ${p} pers.</span><span class="pv">${px} €</span></div>`);});
+  document.getElementById('prs').innerHTML=rows.join('');
+  document.getElementById('ta').textContent=tot+' €';
+}
+function openN(){
+  const n=daysArr(ss,se).length;
+  document.getElementById('msub').textContent='Du '+frsl(ss)+' au '+frsl(se)+' ('+n+' nuit'+(n>1?'s':'')+')';
+  document.getElementById('fN').value='';document.getElementById('fE').value='';
+  document.getElementById('fc').style.display='block';document.getElementById('sanim').classList.remove('show');
+  document.getElementById('ovN').classList.add('open');setTimeout(()=>document.getElementById('fN').focus(),120);
+}
+function bgN(e){if(e.target===document.getElementById('ovN'))closeN();}
+function closeN(){document.getElementById('ovN').classList.remove('open');rst();render();}
+async function valider(){
+  const nom=document.getElementById('fN').value.trim();const em=document.getElementById('fE').value.trim();
+  if(!nom){toast('Veuillez entrer un nom');document.getElementById('fN').focus();return;}
+  if(!ss||!se)return;
+  const ds=daysArr(ss,se);
+  if(R.some(r=>ds.some(d=>d>=r.s&&d<r.e))){toast('⚠️ Ces dates chevauchent une réservation !');return;}
+  let tot=0;const dpf={};
+  ds.forEach(d=>{dpf[d]=dp[d]||2;tot+=dpf[d]*PPP;});
+  const resa={id:uid(),nom,em,s:ss,e:se,dp:dpf,nuits:ds.length,total:tot,createdAt:new Date().toISOString()};
+  R.push(resa);await save();sendEmail(resa,em);
+  document.getElementById('fc').style.display='none';
+  document.getElementById('sanim').classList.add('show');
+  document.getElementById('stxt').textContent=`${nom} — du ${frsl(ss)} au ${frsl(se)} — Total : ${tot} €. Email envoyé à ${HE}${em?' et '+em:''}.`;
+  render();
+  setTimeout(()=>{document.getElementById('ovN').classList.remove('open');rst();render();},3800);
+}
+function sendEmail(r,em){
+  const ds=daysArr(r.s,r.e);
+  const lines=ds.map(d=>`  ${frsl(d)} : ${r.dp[d]} personne(s) - ${r.dp[d]*PPP} EUR`).join('\n');
+  const sub=encodeURIComponent('Reservation - '+r.nom+' - La Villa des Chenes');
+  const body=encodeURIComponent('Bonjour,\n\nNouvelle reservation confirmee :\n\nReservant : '+r.nom+'\nArrivee   : '+frsl(r.s)+'\nDepart    : '+frsl(r.e)+'\nDuree     : '+r.nuits+' nuit'+(r.nuits>1?'s':'')+'\n\nDetail par nuit :\n'+lines+'\n\n---\nTOTAL : '+r.total+' EUR\n('+PPP+' EUR / nuit / personne)\n---\n\nLa Villa des Chenes - Saint-Palais-sur-Mer');
+  const to=em?HE+','+em:HE;
+  window.location.href='mailto:'+to+'?subject='+sub+'&body='+body;
+}
+function openD(id){
+  const r=R.find(x=>x.id===id);if(!r)return;cid=id;
+  document.getElementById('dN').textContent='🏠 '+r.nom;
+  document.getElementById('dS').textContent='Du '+frsl(r.s)+' au '+frsl(r.e);
+  const ds=daysArr(r.s,r.e);
+  const rows=ds.map(d=>{const p=r.dp&&r.dp[d]?r.dp[d]:'-';return `<div class="rdr"><span class="dk">${frs(d)}</span><span class="dv">${p} pers. — ${p*PPP} €</span></div>`;}).join('');
+  document.getElementById('dB').innerHTML=`<div class="rdr"><span class="dk">Durée</span><span class="dv">${r.nuits} nuit${r.nuits>1?'s':''}</span></div>${r.em?`<div class="rdr"><span class="dk">Email</span><span class="dv">${r.em}</span></div>`:''}`+rows+`<div class="rdr" style="border-top:2px solid var(--peach);padding-top:10px;margin-top:4px"><span class="dk">Total</span><span class="dv" style="color:var(--orange);font-size:20px;">${r.total} €</span></div>`;
+  document.getElementById('ovD').classList.add('open');
+}
+function bgD(e){if(e.target===document.getElementById('ovD'))closeD();}
+function closeD(){document.getElementById('ovD').classList.remove('open');cid=null;}
+async function delResa(){
+  if(!cid||!confirm('Supprimer cette réservation ?'))return;
+  R=R.filter(r=>r.id!==cid);await save();closeD();render();toast('Réservation supprimée');
+}
+load();
+</script>
+</body>
+</html>
